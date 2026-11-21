@@ -225,8 +225,8 @@ If TokenArmor helps your team reduce LLM costs, improve caching, or govern AI tr
 
 Enterprise licensing, custom SLAs, and commercial governance are available separately:
 * **Pricing & Enterprise Plans:** [PRICING.md](https://github.com/1nsharma-labs/tokenarmor/blob/main/PRICING.md)
-* **Direct Email:** [amitsharma9976@gmail.com](mailto:amitsharma9976@gmail.com)
-* **Direct UPI / PhonePe / GPay / Paytm:** `6393741171` (UPI ID: `6393741171@upi`)
+* **Enterprise Inquiries & Bounties:** [polar.sh/1nsharma-labs](https://polar.sh/1nsharma-labs)
+* **Official Contact:** [tech@mowglai.com](mailto:tech@mowglai.com)
 
 ---
 
