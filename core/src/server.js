@@ -17,6 +17,14 @@ import { scrubMessages } from '../../ee/security/piiScrubber.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const UI_DIR = path.resolve(__dirname, '../../ui');
+const PKG_VERSION = (() => {
+  try {
+    const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../package.json'), 'utf-8'));
+    return pkg.version || '1.3.0';
+  } catch {
+    return '1.3.0';
+  }
+})();
 
 // Auto-load .env if exists (Zero-dependency)
 const envFile = path.resolve(__dirname, '../../.env');
@@ -76,7 +84,7 @@ export const server = http.createServer(async (req, res) => {
   if (pathname === '/health' || pathname === '/api/health') {
     sendJSON(res, 200, {
       status: 'healthy',
-      version: '1.0.0',
+      version: PKG_VERSION,
       service: 'TokenArmor AI Gateway & FinOps Firewall',
       edition: globalLicenseVerifier.getEnvironmentStatus().tier,
       uptime: process.uptime()
@@ -269,8 +277,11 @@ export const server = http.createServer(async (req, res) => {
         });
 
       } catch (err) {
-        console.error('[TokenArmor Proxy Error]', err);
-        sendJSON(res, 500, {
+        const statusCode = Number.isInteger(err?.statusCode) ? err.statusCode : 500;
+        if (statusCode >= 500) {
+          console.error('[TokenArmor Proxy Error]', err);
+        }
+        sendJSON(res, statusCode, {
           error: {
             message: err.message,
             type: 'tokenarmor_proxy_error'
@@ -302,7 +313,7 @@ export function startServer(port = DEFAULT_PORT, host = DEFAULT_HOST) {
     server.listen(port, host, () => {
       console.log(`
   ==============================================================
-    🛡️  TokenArmor AI Gateway & Token FinOps Firewall v1.0.0
+    🛡️  TokenArmor AI Gateway & Token FinOps Firewall v${PKG_VERSION}
     🏢  Organization: 1nsharma-labs
   ==============================================================
   🚀 Gateway Proxy: http://${host}:${port}/v1/chat/completions

@@ -1,17 +1,12 @@
 node_modules/
-data/*.db
-data/*.db-journal
+data/
+*.tgz
 .env
 .env.*
 *.log
 .DS_Store
+Thumbs.db
 dist/
 coverage/
 .vscode/
 .idea/
-
-# Environment secrets
-.env.local
-.env.*.local
-.env.development
-.env.production

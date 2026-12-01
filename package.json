@@ -1,12 +1,14 @@
 {
   "name": "tokenarmor",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "The Open-Source AI Gateway & Token FinOps Firewall",
   "main": "core/src/server.js",
   "type": "module",
   "scripts": {
     "start": "node core/src/server.js",
     "dev": "node --watch core/src/server.js",
+    "build": "node -e \"import('./core/src/server.js').then(() => console.log('Build & ESM check OK'))\"",
+    "lint": "node -e \"import('node:fs').then(async fs => { const { execFileSync } = await import('node:child_process'); const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(d + '/' + e.name) : e.name.endsWith('.js') ? [d + '/' + e.name] : []); for (const f of ['core', 'ee', 'test'].flatMap(walk)) execFileSync(process.execPath, ['--check', f], { stdio: 'inherit' }); })\"",
     "test": "node test/test_proxy.js"
   },
   "keywords": [
@@ -17,16 +19,17 @@
     "openai",
     "anthropic",
     "gemini",
+    "ollama",
     "semantic-cache",
     "open-source"
   ],
   "author": "1nsharma-labs",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/1nsharma-labs/tokenarmor.git"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22.0.0"
   }
 }
